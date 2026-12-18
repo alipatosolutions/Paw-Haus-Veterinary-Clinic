@@ -1,233 +1,140 @@
 ---
 import { featuredServices, additionalServices } from '../data/clinic';
+import Eyebrow from './Eyebrow.astro';
 
 const [consultations, exoticCare, diagnostics, surgeryConfinement] = featuredServices;
+const arrow = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
 ---
 
-<section id="services" class="py-16 sm:py-22 scroll-mt-20">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <!-- Section Header Row (matching reference) -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 sm:mb-12">
-      <div class="flex items-end gap-5 flex-wrap">
-        <h2 class="font-display text-[2.25rem] sm:text-[2.9rem] font-medium leading-[1.08] text-ink">
-          Care made for<br />every companion
-        </h2>
-        <!-- Playful hand-drawn orange squiggle next to heading -->
-        <svg
-          aria-hidden="true"
-          class="hidden sm:block w-36 h-10 text-terracotta/85 mb-1.5"
-          viewBox="0 0 180 42"
-          fill="none"
-        >
-          <path
-            d="M4 28C32 14 78 6 108 10C88 18 70 25 62 32C94 25 138 20 174 22"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+<section id="services" class="sec">
+  <div class="wrap">
+    <div class="mb-10 grid gap-6 lg:mb-14 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <Eyebrow num="01" label="Services" />
+        <h2 class="h2 mt-5 text-ink" data-split>Care made for <em class="italic font-normal text-brand">every</em> companion</h2>
       </div>
-
-      <a
-        href="#more-services"
-        class="self-start sm:self-end text-sm sm:text-[0.95rem] font-medium text-terracotta underline decoration-terracotta/60 underline-offset-4 hover:text-terracotta-dark transition-colors"
-      >
-        View all services
-      </a>
+      <div class="lg:col-span-5 lg:justify-self-end">
+        <a href="#more-services" class="tlink text-[0.95rem]">View all services</a>
+      </div>
     </div>
 
-    <!-- Asymmetric 3-Column Bento Grid (EXACT geometry of reference image) -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <!-- Card 1: Top-Left Neutral Stone -->
-      <button
-        type="button"
-        data-service-trigger={consultations.id}
-        class="group card-lift text-left relative rounded-[1.75rem] bg-stone-card p-6 pb-0 overflow-hidden flex flex-col justify-between min-h-[300px] sm:min-h-[325px] cursor-pointer"
-      >
-        <div class="flex items-start justify-between gap-3 z-10">
-          <div>
-            <h3 class="font-display text-[1.45rem] font-medium leading-snug text-ink">
-              {consultations.title}
-            </h3>
-            <p class="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-ink-muted max-w-[15rem]">
-              {consultations.subtitle}
-            </p>
-          </div>
-          <span class="shrink-0 flex h-9 w-9 items-center justify-center rounded-full bg-terracotta text-white transition-transform duration-300 group-hover:scale-110">
-            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 10h12M11 5l5 5-5 5" />
-            </svg>
-          </span>
-        </div>
-
-        <div class="mt-5 -mx-2 rounded-t-2xl overflow-hidden h-48 sm:h-52">
-          <img
-            src={consultations.image}
-            alt={consultations.imageAlt}
-            class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
-      </button>
-
-      <!-- Card 2: Top-Center Featured Burnt Orange (matching reference "Bath & Trim") -->
-      <button
-        type="button"
-        data-service-trigger={exoticCare.id}
-        class="group card-lift text-left relative rounded-[1.75rem] bg-terracotta p-6 pb-0 overflow-hidden flex flex-col justify-between min-h-[300px] sm:min-h-[325px] cursor-pointer text-white"
-      >
-        <div class="flex items-start justify-between gap-3 z-10">
-          <div>
-            <h3 class="font-display text-[1.45rem] font-medium leading-snug text-white">
-              {exoticCare.title}
-            </h3>
-            <p class="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-white/88 max-w-[15rem]">
-              {exoticCare.subtitle}
-            </p>
-          </div>
-          <span class="shrink-0 flex h-9 w-9 items-center justify-center rounded-full bg-white text-terracotta transition-transform duration-300 group-hover:scale-110">
-            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 10h12M11 5l5 5-5 5" />
-            </svg>
-          </span>
-        </div>
-
-        <div class="mt-5 -mx-2 rounded-t-2xl overflow-hidden h-48 sm:h-52 ring-2 ring-white/20">
-          <img
-            src={exoticCare.image}
-            alt={exoticCare.imageAlt}
-            class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
-      </button>
-
-      <!-- Card 3: Right Tall Card Spanning 2 Rows (matching reference "Paw & Nail Care") -->
-      <button
-        type="button"
-        data-service-trigger={diagnostics.id}
-        class="group card-lift text-left relative rounded-[1.75rem] bg-stone-card p-6 pb-0 overflow-hidden flex flex-col justify-between md:row-span-2 min-h-[340px] cursor-pointer"
-      >
-        <div class="flex items-start justify-between gap-3 z-10">
-          <div>
-            <h3 class="font-display text-[1.5rem] font-medium leading-snug text-ink">
-              {diagnostics.title}
-            </h3>
-            <p class="mt-2 text-xs sm:text-[13px] leading-relaxed text-ink-muted">
-              {diagnostics.subtitle}
-            </p>
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              <span class="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-ink/80">Digital X-Ray</span>
-              <span class="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-ink/80">14-Param Lab</span>
-              <span class="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-ink/80">Ultrasound</span>
-            </div>
-          </div>
-          <span class="shrink-0 flex h-9 w-9 items-center justify-center rounded-full bg-terracotta text-white transition-transform duration-300 group-hover:scale-110">
-            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 10h12M11 5l5 5-5 5" />
-            </svg>
-          </span>
-        </div>
-
-        <div class="mt-6 -mx-2 rounded-t-2xl overflow-hidden flex-1 min-h-[260px] md:min-h-[340px]">
-          <img
-            src={diagnostics.image}
-            alt={diagnostics.imageAlt}
-            class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
-      </button>
-
-      <!-- Card 4: Bottom-Left Wide Card Spanning 2 Columns (matching reference "Face & Ear Care") -->
-      <button
-        type="button"
-        data-service-trigger={surgeryConfinement.id}
-        class="group card-lift text-left relative rounded-[1.75rem] bg-stone-card p-6 overflow-hidden md:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center min-h-[210px] cursor-pointer"
-      >
-        <div class="sm:col-span-6 flex flex-col justify-between h-full gap-4">
-          <div>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-sage mb-2">
-              <span class="h-1.5 w-1.5 rounded-full bg-sage"></span>
-              24/7 Monitored Ward
+    <div class="carousel svc-carousel" data-carousel="snap" aria-label="Featured services">
+      <div class="carousel-track" data-carousel-track>
+        <!-- 1: consultations -->
+        <button type="button" data-service-trigger={consultations.id} data-reveal
+          class="group lift text-left rounded-[1.75rem] bg-stone-card p-6 pb-0 overflow-hidden flex flex-col justify-between min-h-[22rem] cursor-pointer">
+          <span class="flex items-start justify-between gap-3">
+            <span>
+              <h3 class="font-display text-[1.5rem] font-medium leading-snug text-ink">{consultations.title}</h3>
+              <span class="mt-2 block text-[13px] leading-relaxed text-ink-muted max-w-[16rem]">{consultations.subtitle}</span>
             </span>
-            <h3 class="font-display text-[1.5rem] font-medium leading-snug text-ink">
-              {surgeryConfinement.title}
-            </h3>
-            <p class="mt-2 text-xs sm:text-[13px] leading-relaxed text-ink-muted">
-              {surgeryConfinement.subtitle}
-            </p>
-          </div>
-          <div class="inline-flex items-center gap-2.5 text-sm font-semibold text-terracotta">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-terracotta text-white transition-transform duration-300 group-hover:scale-110">
-              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 10h12M11 5l5 5-5 5" />
-              </svg>
-            </span>
-            <span>See care details</span>
-          </div>
-        </div>
+            <span class="nudge shrink-0 flex h-10 w-10 items-center justify-center rounded-full border border-brand/25 text-brand transition-colors group-hover:bg-brand group-hover:text-white" set:html={arrow} />
+          </span>
+          <span class="frame mt-6 -mx-2 block min-h-52 flex-1 !rounded-b-none !rounded-t-[1.25rem]">
+            <img src={consultations.image} alt={consultations.imageAlt} loading="lazy" class="absolute inset-0 object-top" />
+          </span>
+        </button>
 
-        <div class="sm:col-span-6 h-48 sm:h-52 rounded-2xl overflow-hidden">
-          <img
-            src={surgeryConfinement.image}
-            alt={surgeryConfinement.imageAlt}
-            class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
-      </button>
+        <!-- 2: exotic care, featured in deep teal -->
+        <button type="button" data-service-trigger={exoticCare.id} data-reveal
+          class="on-dark group lift text-left rounded-[1.75rem] bg-brand p-6 pb-0 overflow-hidden flex flex-col justify-between min-h-[22rem] cursor-pointer text-white">
+          <span class="flex items-start justify-between gap-3">
+            <span>
+              <h3 class="font-display text-[1.5rem] font-medium leading-snug text-white">{exoticCare.title}</h3>
+              <span class="mt-2 block text-[13px] leading-relaxed text-white/80 max-w-[16rem]">{exoticCare.subtitle}</span>
+            </span>
+            <span class="shrink-0 flex h-10 w-10 items-center justify-center rounded-full bg-copper text-pine transition-transform duration-300 group-hover:scale-110" set:html={arrow} />
+          </span>
+          <span class="frame mt-6 -mx-2 block min-h-52 flex-1 !rounded-b-none !rounded-t-[1.25rem]">
+            <img src={exoticCare.image} alt={exoticCare.imageAlt} loading="lazy" class="absolute inset-0" />
+          </span>
+        </button>
+
+        <!-- 3: diagnostics, tall -->
+        <button type="button" data-service-trigger={diagnostics.id} data-reveal
+          class="group lift text-left rounded-[1.75rem] bg-stone-card p-6 pb-0 overflow-hidden flex flex-col md:row-span-2 min-h-[22rem] cursor-pointer">
+          <span class="flex items-start justify-between gap-3">
+            <span>
+              <h3 class="font-display text-[1.5rem] font-medium leading-snug text-ink">{diagnostics.title}</h3>
+              <span class="mt-2 block text-[13px] leading-relaxed text-ink-muted">{diagnostics.subtitle}</span>
+              <span class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-brand">Digital X-Ray</span>
+                <span class="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-brand">14-Param Lab</span>
+                <span class="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-brand">Ultrasound</span>
+              </span>
+            </span>
+            <span class="shrink-0 flex h-10 w-10 items-center justify-center rounded-full border border-brand/25 text-brand transition-colors group-hover:bg-brand group-hover:text-white" set:html={arrow} />
+          </span>
+          <span class="frame mt-6 -mx-2 block flex-1 min-h-[13rem] md:min-h-[20rem] !rounded-b-none !rounded-t-[1.25rem]">
+            <img src={diagnostics.image} alt={diagnostics.imageAlt} loading="lazy" class="absolute inset-0" />
+          </span>
+        </button>
+
+        <!-- 4: surgery & confinement, wide -->
+        <button type="button" data-service-trigger={surgeryConfinement.id} data-reveal
+          class="group lift text-left rounded-[1.75rem] bg-stone-card p-6 overflow-hidden md:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-5 items-stretch min-h-[22rem] md:min-h-0 cursor-pointer">
+          <span class="sm:col-span-6 flex flex-col justify-between gap-5">
+            <span>
+              <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-sage">
+                <span class="pulse-dot !h-2 !w-2" style="--accent: #4E6E6A"></span>
+                24/7 Monitored Ward
+              </span>
+              <h3 class="mt-2 font-display text-[1.5rem] font-medium leading-snug text-ink">{surgeryConfinement.title}</h3>
+              <span class="mt-2 block text-[13px] leading-relaxed text-ink-muted">{surgeryConfinement.subtitle}</span>
+            </span>
+            <span class="inline-flex items-center gap-3 text-sm font-semibold text-brand">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white transition-transform duration-300 group-hover:translate-x-1" set:html={arrow} />
+              See care details
+            </span>
+          </span>
+          <span class="frame sm:col-span-6 block h-48 sm:h-auto sm:min-h-[13rem] !rounded-[1.25rem]">
+            <img src={surgeryConfinement.image} alt={surgeryConfinement.imageAlt} loading="lazy" class="absolute inset-0" />
+          </span>
+        </button>
+      </div>
+      <div class="carousel-nav mt-5 flex items-center justify-between">
+        <div class="carousel-dots" data-carousel-dots></div>
+        <span class="flex gap-2"><button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous service">‹</button><button type="button" class="carousel-btn" data-carousel-next aria-label="Next service">›</button></span>
+      </div>
     </div>
 
-    <!-- Additional Clinic Services Strip -->
-    <div id="more-services" class="mt-8 pt-8 border-t border-hairline scroll-mt-24">
-      <div class="flex items-center justify-between mb-5">
-        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
-          Also Available at Paw Haus
-        </p>
-        <span class="text-xs text-ink-muted hidden sm:inline">Click any card above for full details</span>
+    <!-- Also available: compact list -->
+    <div id="more-services" class="mt-12 scroll-mt-28 border-t border-hairline pt-8">
+      <div class="mb-6 flex items-center justify-between">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-ink-muted">Also Available at Paw Haus</p>
+        <span class="hidden text-xs text-ink-muted sm:inline">Click any card above for full details</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <ul class="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
         {additionalServices.map((item) => (
-          <div class="rounded-2xl bg-white border border-hairline/80 p-5 hover:border-terracotta/40 transition-colors">
-            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-terracotta-soft text-terracotta mb-3.5">
+          <li class="flex gap-4 border-b border-hairline py-5 sm:border-b-0 sm:py-0" data-reveal>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-copper-soft text-copper-ink">
               {item.icon === 'home' && (
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 10.5L12 3l9 7.5" />
-                  <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
-                  <path d="M9 21v-6h6v6" />
-                </svg>
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /><path d="M9 21v-6h6v6" /></svg>
               )}
               {item.icon === 'pharmacy' && (
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z" />
-                  <path d="M8.5 8.5l7 7" />
-                </svg>
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z" /><path d="M8.5 8.5l7 7" /></svg>
               )}
               {item.icon === 'cat' && (
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3.1-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z" />
-                </svg>
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3.1-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z" /></svg>
               )}
               {item.icon === 'travel' && (
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <path d="M9 15l2 2 4-4" />
-                </svg>
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><path d="M9 15l2 2 4-4" /></svg>
               )}
-            </div>
-            <h3 class="font-display text-lg font-medium text-ink">{item.title}</h3>
-            <p class="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-ink-muted">
-              {item.description}
-            </p>
-          </div>
+            </span>
+            <span>
+              <h3 class="font-display text-[1.15rem] font-medium text-ink">{item.title}</h3>
+              <span class="mt-1 block text-[13px] leading-relaxed text-ink-muted">{item.description}</span>
+            </span>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </div>
 
   <!-- Service Detail Modal -->
   <div
     id="service-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-xs p-4"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-pine/60 backdrop-blur-sm p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="service-modal-title"
@@ -237,11 +144,11 @@ const [consultations, exoticCare, diagnostics, surgeryConfinement] = featuredSer
         id="service-modal-close"
         type="button"
         aria-label="Close service details"
-        class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-stone-card text-ink hover:bg-terracotta hover:text-white transition-colors"
+        class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-stone-card text-ink hover:bg-brand hover:text-white transition-colors spin-x"
       >
         ✕
       </button>
-      <span class="inline-block rounded-full bg-terracotta-soft px-3 py-1 text-xs font-semibold text-terracotta mb-3">
+      <span class="inline-block rounded-full bg-copper-soft px-3 py-1 text-xs font-semibold text-copper-ink mb-3">
         Paw Haus Veterinary Care
       </span>
       <h3 id="service-modal-title" class="font-display text-2xl sm:text-3xl font-medium text-ink pr-8"></h3>
@@ -251,14 +158,14 @@ const [consultations, exoticCare, diagnostics, surgeryConfinement] = featuredSer
         <a
           id="service-modal-book"
           href="#book"
-          class="inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-dark transition-colors"
+          class="btn btn-brand btn-sm"
         >
           Book this service →
         </a>
         <button
           id="service-modal-done"
           type="button"
-          class="inline-flex items-center justify-center rounded-full border border-hairline bg-white px-5 py-2.5 text-sm font-medium text-ink hover:border-ink/30 transition-colors"
+          class="btn btn-line btn-sm"
         >
           Close
         </button>
@@ -287,7 +194,7 @@ const [consultations, exoticCare, diagnostics, surgeryConfinement] = featuredSer
       listEl.innerHTML = svc.details
         .map(
           (item) =>
-            `<li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"></span><span>${item}</span></li>`
+            `<li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-copper"></span><span>${item}</span></li>`
         )
         .join('');
     }

@@ -203,9 +203,10 @@ export const wellnessPackage = {
 
 export const galleryItems = [
   {
-    image: '/images/exotic-hedgehog.jpg',
-    caption: 'African pygmy hedgehog wellness check',
-    category: 'Exotic Care',
+    image: '/video/sphynx-checkup.jpg',
+    video: '/video/sphynx-checkup.mp4',
+    caption: 'Calm, hands-on check-up for a sphynx cat',
+    category: 'Dogs & Cats',
   },
   {
     image: '/images/samoyed-handler.jpg',

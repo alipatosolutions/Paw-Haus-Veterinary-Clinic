@@ -1,122 +1,79 @@
 ---
+// Wordmark after _library/sections/FooterWordmark.astro, drawn as SVG text so it always fits the width.
 import { clinic } from '../data/clinic';
 const year = new Date().getFullYear();
+const [makati, malate] = clinic.branches;
+const explore = [
+  { href: '#services', label: 'Services' },
+  { href: '#about', label: 'About Clinic' },
+  { href: '#gallery', label: 'Patients & Team' },
+  { href: '#reviews', label: 'Client Reviews' },
+  { href: '#branches', label: 'Branches' },
+  { href: '#faq', label: 'FAQ' },
+];
+const name = 'Paw Haus';
 ---
 
-<footer class="bg-ink text-cream/90 rounded-t-[2.25rem] mt-6">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-16">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/12">
-      <!-- Brand Column -->
+<footer class="on-dark overflow-hidden bg-pine text-cream/85">
+  <div class="wrap pt-16 sm:pt-20">
+    <div class="grid grid-cols-1 gap-10 border-b border-white/12 pb-12 md:grid-cols-12">
       <div class="md:col-span-4">
-        <a href="#" class="inline-flex items-center gap-3">
-          <img
-            src="/images/logo.jpg"
-            alt="Paw Haus Veterinary Clinic emblem"
-            class="h-11 w-11 rounded-full object-cover ring-2 ring-white/15"
-          />
-          <div>
-            <span class="font-display text-2xl font-medium text-white">
-              Paw <span class="text-ochre">Haus</span>
-            </span>
-            <span class="block text-[10px] uppercase tracking-[0.18em] text-cream/60">
-              Veterinary Clinic
-            </span>
-          </div>
+        <a href="#top" class="inline-flex items-center gap-3">
+          <img src="/images/logo.jpg" alt="Paw Haus Veterinary Clinic emblem" width="48" height="48" loading="lazy" class="h-12 w-12 rounded-full object-cover ring-1 ring-copper/50" />
+          <span>
+            <span class="block font-display text-2xl font-medium text-white">Paw <span class="italic text-copper">Haus</span></span>
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-cream/60">Veterinary Clinic</span>
+          </span>
         </a>
-        <p class="mt-4 text-sm leading-relaxed text-cream/70 max-w-xs">
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-cream/70">
           {clinic.tagline} Board-certified veterinary care for dogs, cats, birds, reptiles, and exotic companions in Metro Manila.
         </p>
         <div class="mt-5 flex flex-wrap gap-2">
           {clinic.accreditations.map((acc) => (
-            <span class="rounded-full bg-white/8 border border-white/10 px-3 py-1 text-[11px] font-medium text-cream/80">
-              {acc.code} Accredited
-            </span>
+            <span class="rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-cream/80">{acc.code} Accredited</span>
           ))}
         </div>
       </div>
 
-      <!-- Quick Links -->
-      <div class="md:col-span-2">
-        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ochre mb-4">
-          Explore
-        </h3>
-        <ul class="space-y-2.5 text-sm text-cream/75">
-          <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
-          <li><a href="#about" class="hover:text-white transition-colors">About Clinic</a></li>
-          <li><a href="#gallery" class="hover:text-white transition-colors">Patients &amp; Team</a></li>
-          <li><a href="#reviews" class="hover:text-white transition-colors">Client Reviews</a></li>
-          <li><a href="#branches" class="hover:text-white transition-colors">Branches</a></li>
-          <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+      <nav class="md:col-span-2" aria-label="Explore">
+        <h2 class="mb-4 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-copper">Explore</h2>
+        <ul class="grid grid-cols-2 gap-x-6 text-sm md:grid-cols-1">
+          {explore.map((l) => <li><a href={l.href} class="tlink inline-flex min-h-9 items-center !text-cream/80 hover:!text-white font-normal">{l.label}</a></li>)}
         </ul>
-      </div>
+      </nav>
 
-      <!-- Makati Branch -->
       <div class="md:col-span-3">
-        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ochre mb-4">
-          Makati Branch (24/7)
-        </h3>
-        <p class="text-sm leading-relaxed text-cream/75">
-          {clinic.branches[0].address}
-        </p>
+        <h2 class="mb-4 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-copper">Makati Branch (24/7)</h2>
+        <p class="text-sm leading-relaxed text-cream/75">{makati.address}</p>
         <div class="mt-3 space-y-1 text-sm">
-          <p>
-            <a href={clinic.branches[0].mobileHref} class="font-medium text-white hover:text-ochre transition-colors">
-              {clinic.branches[0].mobile}
-            </a>
-          </p>
-          <p class="text-cream/70">Landline: {clinic.branches[0].landline}</p>
-          <p>
-            <a href={`mailto:${clinic.branches[0].email}`} class="text-cream/70 hover:text-white transition-colors">
-              {clinic.branches[0].email}
-            </a>
-          </p>
+          <p><a href={makati.mobileHref} class="font-semibold text-white hover:text-copper transition-colors">{makati.mobile}</a></p>
+          <p><a href={makati.landlineHref!} class="text-cream/70 hover:text-white transition-colors">Landline: {makati.landline}</a></p>
+          <p><a href={`mailto:${makati.email}`} class="text-cream/70 hover:text-white transition-colors">{makati.email}</a></p>
         </div>
       </div>
 
-      <!-- Malate Branch & Social -->
       <div class="md:col-span-3">
-        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ochre mb-4">
-          Malate Branch
-        </h3>
-        <p class="text-sm leading-relaxed text-cream/75">
-          {clinic.branches[1].address}
-        </p>
+        <h2 class="mb-4 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-copper">Malate Branch</h2>
+        <p class="text-sm leading-relaxed text-cream/75">{malate.address}</p>
         <div class="mt-3 space-y-1 text-sm">
-          <p>
-            <a href={clinic.branches[1].mobileHref} class="font-medium text-white hover:text-ochre transition-colors">
-              {clinic.branches[1].mobile}
-            </a>
-          </p>
-          <p>
-            <a href={`mailto:${clinic.branches[1].email}`} class="text-cream/70 hover:text-white transition-colors">
-              {clinic.branches[1].email}
-            </a>
-          </p>
+          <p><a href={malate.mobileHref} class="font-semibold text-white hover:text-copper transition-colors">{malate.mobile}</a></p>
+          <p><a href={`mailto:${malate.email}`} class="text-cream/70 hover:text-white transition-colors">{malate.email}</a></p>
         </div>
         <div class="mt-5 flex items-center gap-3">
-          <a
-            href={clinic.facebookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-terracotta px-3.5 py-1.5 text-xs font-medium text-white transition-colors"
-          >
-            Facebook ↗
-          </a>
-          <a
-            href={clinic.messengerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full bg-terracotta hover:bg-terracotta-dark px-3.5 py-1.5 text-xs font-medium text-white transition-colors"
-          >
-            Messenger ↗
-          </a>
+          <a href={clinic.facebookUrl} target="_blank" rel="noopener noreferrer" class="btn btn-sm whitespace-nowrap border border-white/20 text-white hover:border-white">Facebook ↗</a>
+          <a href={clinic.messengerUrl} target="_blank" rel="noopener noreferrer" class="btn btn-copper btn-sm whitespace-nowrap">Messenger ↗</a>
         </div>
       </div>
     </div>
 
-    <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/55">
+    <div class="flex flex-col items-start justify-between gap-2 pt-7 text-xs text-cream/55 sm:flex-row sm:items-center">
       <p>© {year} Paw Haus Veterinary Clinic (PHVC). All rights reserved.</p>
       <p>Languages: {clinic.languages.join(' · ')}</p>
     </div>
+
+    <svg class="mt-8 block w-full text-copper/20" viewBox="0 0 1000 250" aria-hidden="true" data-reveal>
+      <text x="0" y="205" textLength="1000" lengthAdjust="spacingAndGlyphs" font-size="262" font-weight="500" fill="currentColor" style="font-family: var(--font-serif); letter-spacing: -0.02em;">{name}</text>
+    </svg>
   </div>
+  <div class="h-20 lg:hidden" aria-hidden="true"></div>
 </footer>

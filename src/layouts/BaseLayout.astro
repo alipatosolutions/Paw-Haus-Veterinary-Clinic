@@ -17,8 +17,12 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/jpeg" href="/images/logo.jpg" />
+    <meta name="theme-color" content="#2E4A47" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,8 +30,14 @@ const {
       rel="stylesheet"
     />
     <title>{title}</title>
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js');
+        setTimeout(function () { if (!window.__motion) document.documentElement.classList.add('revealed-all'); }, 3000);
+      }
+    </script>
   </head>
-  <body class="min-h-screen bg-cream text-ink selection:bg-terracotta/20 selection:text-ink">
+  <body class="min-h-screen bg-cream text-ink selection:bg-copper/25 selection:text-ink">
     <slot />
   </body>
 </html>

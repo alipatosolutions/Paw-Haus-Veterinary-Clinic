@@ -1,0 +1,11 @@
+---
+// Section label: the logo's plus-cross, a section number and a short label (copper small caps).
+interface Props { num: string; label: string; class?: string }
+const { num, label, class: cls = '' } = Astro.props;
+---
+<p class={`eyebrow ${cls}`}>
+  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M4.4 0h3.2v4.4H12v3.2H7.6V12H4.4V7.6H0V4.4h4.4z" /></svg>
+  <span class="num">{num}</span>
+  <span aria-hidden="true" class="h-px w-5 bg-current opacity-40"></span>
+  <span>{label}</span>
+</p>

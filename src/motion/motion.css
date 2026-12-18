@@ -1,0 +1,139 @@
+/* Demo motion CSS. Import once (e.g. in global.css: @import '../motion/motion.css';).
+   Content is visible by default; only once JS adds .js to <html> do reveal targets start hidden. */
+.js [data-reveal] { opacity: 0; transform: translateY(24px); }
+.js.revealed-all [data-reveal], .js.revealed-all [data-blur] { opacity: 1 !important; transform: none !important; filter: none !important; }
+
+/* Masks used by intro lines and data-split */
+.split-line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.split-word > span { display: inline-block; }
+
+/* Rails and growing lines draw from their start edge */
+[data-intro-rail] { transform-origin: top; }
+[data-grow] { transform-origin: left center; }
+@media (max-width: 900px) { [data-grow] { transform-origin: center top; } }
+
+/* Scroll progress bar: <div data-progress class="progress"></div> */
+.progress { position: fixed; inset: 0 0 auto; height: 3px; background: var(--accent, currentColor); transform-origin: left; z-index: 100; }
+
+/* CSS marquee (no JS): <div class="marquee"><div class="marquee-track">…items twice…</div></div> */
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; gap: 48px; width: max-content; animation: marquee var(--marquee-speed, 32s) linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track,
+.marquee.is-paused .marquee-track, .marquee.is-away .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Cursor badge (effects/cursor-badge.ts): one per page, in <body> */
+.cursor-badge { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; translate: -50% -50%; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 650; font-size: 14px; letter-spacing: .02em; scale: .4; opacity: 0; transition: scale .3s var(--ease-out, ease-out), opacity .25s; }
+.cursor-badge.is-on { scale: 1; opacity: 1; }
+[data-badge] { cursor: none; }
+@media (hover: none) { .cursor-badge { display: none; } [data-badge] { cursor: auto; } }
+
+/* Header over dark sections (effects/nav-dark.ts): restyle your header here, e.g.
+   .nav-on-dark [data-header] { color: #fff; background: transparent; } */
+[data-header] { transition: color .3s, background-color .3s, border-color .3s; }
+
+/* Signature line (effects/sign.ts): script font, slight tilt */
+[data-sign] { display: inline-block; rotate: -8deg; }
+
+/* Live dot: a dot with a soft ring breathing out (open now, live map pin, available today). CSS only.
+   <span class="pulse-dot" aria-hidden="true"></span> */
+.pulse-dot { position: relative; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: breathe 2s ease-out infinite; }
+@keyframes breathe { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }
+
+/* Odometer (effects/odometer.ts): each digit is a window onto a 0-9 column */
+.odo { display: inline-flex; align-items: flex-start; font-variant-numeric: tabular-nums; }
+.odo-win { display: inline-block; height: 1em; line-height: 1; overflow: hidden; }
+.odo-col { display: block; white-space: pre; line-height: 1; }
+
+/* Image trail (effects/image-trail.ts) */
+[data-trail] { position: relative; overflow: hidden; }
+.trail-img { position: absolute; width: clamp(120px, 14vw, 200px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; translate: -50% -50%; pointer-events: none; box-shadow: 0 20px 40px rgb(0 0 0 / .35); }
+
+/* Morph lightbox (effects/morph.ts) */
+[data-morph] { cursor: zoom-in; padding: 0; border: 0; background: none; display: block; }
+.morph-box { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 4vmin; background: rgb(0 0 0 / .86); cursor: zoom-out; }
+.morph-box[hidden] { display: none; }
+.morph-box img { max-width: 100%; max-height: 100%; border-radius: 12px; object-fit: contain; }
+.morph-close { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .4); background: rgb(0 0 0 / .4); color: #fff; font-size: 26px; cursor: pointer; }
+.morph-open { overflow: hidden; }
+::view-transition-group(morph-photo) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+
+/* Native scroll-driven animations: no JavaScript at all (2025-26 trend, all major browsers).
+   Add a class; browsers without support just show the element. */
+@supports (animation-timeline: view()) {
+  .sd-rise { animation: sd-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  .sd-scale { animation: sd-scale linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  .sd-fade { animation: sd-fade linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+  .sd-spin { animation: sd-spin linear both; animation-timeline: view(); }
+}
+@keyframes sd-rise { from { opacity: 0; translate: 0 60px; } }
+@keyframes sd-scale { from { scale: .82; opacity: .3; border-radius: 40px; } }
+@keyframes sd-fade { from { opacity: 0; filter: blur(6px); } }
+@keyframes sd-spin { from { rotate: -25deg; } to { rotate: 25deg; } }
+
+/* Visually hidden, still read by screen readers (used by text-rotate) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Text rotate (effects/text-rotate.ts): the box clips the sliding words and stretches to each word */
+.rotate { position: relative; display: inline-block; vertical-align: bottom; white-space: nowrap; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+.rotate-strut { display: inline-block; width: 0; }
+.rotate-word { position: absolute; left: 0; top: 0; white-space: nowrap; }
+
+/* Scroll timeline (effects/timeline.ts): <ol data-timeline>. --tl runs 0 → 1 with scroll; without JS the line is full.
+   Tune: --tl-dot (16px), line colour = --accent. */
+[data-timeline] { position: relative; list-style: none; margin: 0; padding: 0 0 0 40px; --tl: 1; }
+[data-timeline]::before, [data-timeline]::after { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: currentColor; opacity: .16; }
+[data-timeline]::after { opacity: 1; background: var(--accent); transform-origin: top; transform: scaleY(var(--tl)); }
+[data-timeline] > li { position: relative; padding-bottom: 36px; transition: opacity .5s, translate .5s; }
+[data-timeline] > li:last-child { padding-bottom: 0; }
+[data-timeline] > li::before { content: ""; position: absolute; z-index: 1; left: -40px; top: .3em; width: var(--tl-dot, 16px); height: var(--tl-dot, 16px); box-sizing: border-box; border-radius: 50%; border: 2px solid currentColor; background: var(--bg, #fff); transition: background-color .4s, border-color .4s, scale .4s; }
+.tl > li:not(.is-on) { opacity: .35; translate: 8px 0; }
+[data-timeline]:not(.tl) > li::before, .tl > li.is-on::before { background: var(--accent); border-color: var(--accent); }
+.tl > li.is-on::before { scale: 1.15; }
+
+/* Flip countdown (effects/countdown.ts). Tune: --cd-size (2.4rem), --card-bg. */
+.cd { display: inline-flex; gap: 10px; }
+.cd-unit { display: grid; justify-items: center; gap: 6px; }
+.cd-card { display: block; min-width: 2.2ch; padding: .28em .3em; border-radius: 10px; background: var(--card-bg, rgb(0 0 0 / .06)); font-size: var(--cd-size, 2.4rem); line-height: 1; font-variant-numeric: tabular-nums; text-align: center; backface-visibility: hidden; }
+.cd-unit small { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+
+/* Zoom lens (effects/zoom-lens.ts). Tune: --lens (170px). */
+.zl { position: relative; cursor: zoom-in; }
+.zl.is-zooming { cursor: none; }
+.zl-lens { position: absolute; left: 0; top: 0; z-index: 2; width: var(--lens, 170px); aspect-ratio: 1; border-radius: 50%; pointer-events: none; background-repeat: no-repeat; box-shadow: 0 0 0 3px #fff, 0 14px 40px rgb(0 0 0 / .35); opacity: 0; scale: .5; transition: opacity .2s, scale .25s; }
+.zl.is-zooming .zl-lens { opacity: 1; scale: 1; }
+
+/* Velocity marquee (effects/velocity-marquee.ts): JS takes over from the CSS loop */
+.marquee.is-js .marquee-track { animation: none; will-change: transform; }
+
+/* Slat shutter hero (effects/slats.ts): give the section a height (e.g. 100svh) */
+[data-slats] { position: relative; overflow: hidden; isolation: isolate; }
+[data-slats] > img:is([data-slats-back], [data-slats-front]) { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; }
+[data-slats] > img[data-slats-front] { z-index: -2; }
+.slats { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.slat { position: absolute; top: 0; height: 100%; overflow: hidden; }
+.slat img { position: absolute; top: 0; height: 100%; max-width: none; object-fit: cover; }
+
+/* Phone mockup (for effects/phone-hero.ts, or on its own). Tune: --phone-w (280px). */
+.phone { position: relative; width: var(--phone-w, 280px); aspect-ratio: 9 / 19; margin-inline: auto; padding: 10px; border-radius: 46px; background: #0e0e0e; box-shadow: inset 0 0 0 1.5px #3a3a3a, 0 40px 80px -24px rgb(0 0 0 / .5); }
+.phone::before { content: ""; position: absolute; z-index: 1; top: 20px; left: 50%; translate: -50% 0; width: 30%; height: 22px; border-radius: 99px; background: #0e0e0e; }
+.phone > img, .phone-screen { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 36px; overflow: hidden; }
+
+/* Hide-on-scroll header (effects/header-hide.ts) */
+[data-hide-on-scroll] { transition: translate .45s cubic-bezier(.2, .8, .2, 1), background-color .3s, color .3s, border-color .3s, box-shadow .3s; }
+[data-hide-on-scroll].is-hidden { translate: 0 calc(-100% - 4px); }
+
+/* Ticker ring (effects/ticker-ring.ts). Tune: --ring-color, --ring-size (10px), --ring-gap, --ring-speed. */
+.ticker-ring { position: relative; }
+.ticker-ring[data-ticker-ring] { overflow: visible; } /* the ring sits outside the button; don't pair it with .btn-sweep */
+.ticker-ring > .tr-svg { transform: none; translate: none; rotate: none; transition: none; }
+.tr-svg { position: absolute; max-width: none; overflow: visible; pointer-events: none; fill: var(--ring-color, currentColor); font-size: var(--ring-size, 10px); font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-rise, .sd-scale, .sd-fade, .sd-spin { animation: none; }
+  .pulse-dot::after { animation: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}

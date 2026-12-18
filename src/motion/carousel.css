@@ -1,0 +1,58 @@
+/* Carousels (effects/carousel.ts). Import once next to motion.css. Colours come from the client's tokens.
+   Tune per carousel: --slide (slide width, default 80%), --carousel-gap (16px). */
+.carousel { position: relative; --slide: 80%; }
+.carousel-track { position: relative; display: flex; gap: var(--carousel-gap, 16px); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track > * { flex: 0 0 var(--slide); min-width: 0; scroll-snap-align: start; }
+.carousel-track img { -webkit-user-drag: none; user-select: none; }
+
+/* Controls */
+.carousel-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: 20px; cursor: pointer; transition: background-color .25s, color .25s, opacity .25s, scale .25s; }
+.carousel-btn:hover, .carousel-btn:focus-visible { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.carousel-btn:active { scale: .94; }
+.carousel-btn:disabled { opacity: .3; pointer-events: none; }
+.carousel-dots { display: flex; gap: 8px; align-items: center; }
+.carousel-dot { width: 8px; height: 8px; padding: 0; border: 0; color: inherit; border-radius: 99px; background: currentColor; opacity: .3; cursor: pointer; transition: width .35s, opacity .35s; }
+.carousel-dot[aria-current="true"] { width: 24px; opacity: 1; }
+
+/* focus: centre slide full size, neighbours shrink and dim (--f is 0 at centre, 1 one slide away) */
+[data-carousel="focus"] .carousel-track { padding-inline: calc((100% - var(--slide)) / 2); }
+[data-carousel="focus"] .carousel-track > * { scroll-snap-align: center; transform: scale(calc(1 - var(--f, 0) * .14)); opacity: calc(1 - var(--f, 0) * .55); }
+
+/* drag: no snapping, grab cursor */
+[data-carousel="drag"] .carousel-track { scroll-snap-type: none; cursor: grab; }
+[data-carousel="drag"] .carousel-track.is-dragging { cursor: grabbing; user-select: none; }
+
+/* fade + thumbs: one cell, the active slide on top, slow zoom on its photo */
+.is-ready:is([data-carousel="fade"], [data-carousel="thumbs"]) .carousel-track { display: grid; overflow: hidden; }
+.is-ready:is([data-carousel="fade"], [data-carousel="thumbs"]) .carousel-track > * { grid-area: 1 / 1; opacity: 0; transition: opacity .9s ease; }
+.is-ready:is([data-carousel="fade"], [data-carousel="thumbs"]) .carousel-track > .is-active { opacity: 1; }
+.is-ready[data-carousel="fade"] .is-active img { animation: carousel-zoom 7s ease-out both; }
+@keyframes carousel-zoom { from { transform: scale(1.08); } to { transform: none; } }
+[data-carousel-thumbs] { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+[data-carousel-thumbs] button { flex: 0 0 auto; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: none; cursor: pointer; opacity: .55; transition: opacity .3s, border-color .3s; }
+[data-carousel-thumbs] button:hover, [data-carousel-thumbs] button:focus-visible { opacity: .85; }
+[data-carousel-thumbs] button[aria-current="true"] { opacity: 1; border-color: var(--accent); }
+
+/* deck: cards stacked with depth (--d is 0 on top) */
+.is-ready[data-carousel="deck"] .carousel-track { display: grid; overflow: visible; padding-bottom: 36px; touch-action: pan-y; }
+.is-ready[data-carousel="deck"] .carousel-track > * { grid-area: 1 / 1; transform: translateY(calc(var(--d, 0) * 14px)) scale(calc(1 - var(--d, 0) * .05)); transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .45s; }
+.is-ready[data-carousel="deck"] .carousel-track > .is-hidden { opacity: 0; }
+
+/* coverflow + fan: slides stacked in one cell, placed by --d (distance from the active slide), --ad (|d|), --s (sign).
+   Tune --slide (default min(380px, 62%)). The carousel clips sideways, so side slides never widen the page. */
+.carousel:is([data-carousel="coverflow"], [data-carousel="fan"]) { --slide: min(380px, 62%); }
+.is-ready:is([data-carousel="coverflow"], [data-carousel="fan"]) { overflow-x: clip; }
+.is-ready:is([data-carousel="coverflow"], [data-carousel="fan"]) .carousel-track { display: grid; grid-template-columns: var(--slide); justify-content: center; overflow: visible; padding-block: 24px; scroll-snap-type: none; touch-action: pan-y; }
+.is-ready:is([data-carousel="coverflow"], [data-carousel="fan"]) .carousel-track > * { grid-area: 1 / 1; cursor: pointer; user-select: none; transition: transform .65s cubic-bezier(.2, .8, .2, 1), opacity .5s, filter .5s; }
+.is-ready[data-carousel="coverflow"] .carousel-track { perspective: 1100px; }
+.is-ready[data-carousel="coverflow"] .carousel-track > * { transform: translateX(calc(var(--d, 0) * 56%)) translateZ(calc(var(--ad, 0) * -150px)) rotateY(calc(var(--s, 0) * -42deg)); filter: brightness(calc(1 - var(--ad, 0) * .15)); }
+.is-ready[data-carousel="fan"] .carousel-track { padding-bottom: 96px; }
+.is-ready[data-carousel="fan"] .carousel-track > * { transform-origin: 50% 260%; transform: rotate(calc(var(--d, 0) * 7deg)) scale(calc(1 - var(--ad, 0) * .04)); filter: brightness(calc(1 - var(--ad, 0) * .1)); }
+.is-ready:is([data-carousel="coverflow"], [data-carousel="fan"]) .carousel-track > .is-active { cursor: auto; }
+.is-ready:is([data-carousel="coverflow"], [data-carousel="fan"]) .carousel-track > .is-hidden { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track > *, .carousel-dot, .carousel-btn { transition: none !important; }
+  .carousel .is-active img { animation: none !important; }
+}

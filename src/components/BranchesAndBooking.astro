@@ -1,18 +1,15 @@
 ---
 import { clinic } from '../data/clinic';
+import Eyebrow from './Eyebrow.astro';
 ---
 
-<section id="branches" class="py-16 sm:py-22 bg-stone-card/65 border-t border-hairline/70 scroll-mt-20">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+<section id="branches" class="sec bg-stone-card">
+  <div class="wrap">
     <!-- Branches Header -->
-    <div class="max-w-2xl mb-11">
-      <span class="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-terracotta border border-hairline mb-3">
-        Two Metro Manila Locations
-      </span>
-      <h2 class="font-display text-[2.2rem] sm:text-[2.85rem] font-medium leading-[1.08] text-ink">
-        Visit Paw Haus in<br />Makati or Malate
-      </h2>
-      <p class="mt-3 text-sm sm:text-base text-ink-muted">
+    <div class="mb-10 max-w-2xl lg:mb-14">
+      <Eyebrow num="05" label="Two Metro Manila Locations" />
+      <h2 class="h2 mt-5 text-ink" data-split>Visit Paw Haus in <em class="italic font-normal text-brand">Makati or Malate</em></h2>
+      <p class="lede mt-5" data-reveal>
         Walk-ins are always welcome, and our Makati flagship stays open 24/7 for urgent treatment and monitored confinement.
       </p>
     </div>
@@ -21,10 +18,9 @@ import { clinic } from '../data/clinic';
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-14">
       {clinic.branches.map((branch, idx) => (
         <div
-          class={`rounded-[1.85rem] p-7 sm:p-8 flex flex-col justify-between border ${
-            idx === 0
-              ? 'bg-white border-terracotta/25 shadow-[0_20px_50px_-28px_rgba(29,26,23,0.16)]'
-              : 'bg-white border-hairline'
+          data-reveal
+          class={`lift rounded-[1.75rem] p-7 sm:p-9 flex flex-col justify-between border bg-white ${
+            idx === 0 ? 'border-brand/25' : 'border-hairline'
           }`}
         >
           <div>
@@ -32,30 +28,30 @@ import { clinic } from '../data/clinic';
               <span
                 class={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
                   idx === 0
-                    ? 'bg-sage-soft text-sage'
+                    ? 'bg-brand text-white'
                     : 'bg-stone-card text-ink-muted'
                 }`}
               >
-                {idx === 0 && <span class="h-1.5 w-1.5 rounded-full bg-sage pulse-dot"></span>}
+                {idx === 0 && <span class="pulse-dot !h-2 !w-2" style="--accent: #7FC3A7"></span>}
                 {branch.badge}
               </span>
               <a
                 href={branch.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-xs font-semibold text-terracotta hover:text-terracotta-dark underline decoration-terracotta/50 underline-offset-4"
+                class="tlink text-xs"
               >
                 Open in Google Maps ↗
               </a>
             </div>
 
-            <h3 class="font-display text-2xl sm:text-[1.85rem] font-medium text-ink">
+            <h3 class="font-display text-[1.9rem] sm:text-[2.2rem] font-medium text-ink">
               {branch.name}
             </h3>
 
             <dl class="mt-5 space-y-3.5 text-sm">
               <div class="flex items-start gap-3">
-                <span class="mt-0.5 text-terracotta shrink-0">
+                <span class="mt-0.5 text-copper-ink shrink-0">
                   <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                     <circle cx="12" cy="10" r="3" />
@@ -68,7 +64,7 @@ import { clinic } from '../data/clinic';
               </div>
 
               <div class="flex items-start gap-3">
-                <span class="mt-0.5 text-terracotta shrink-0">
+                <span class="mt-0.5 text-copper-ink shrink-0">
                   <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10" />
                     <polyline points="12 6 12 12 16 14" />
@@ -81,17 +77,17 @@ import { clinic } from '../data/clinic';
               </div>
 
               <div class="flex items-start gap-3">
-                <span class="mt-0.5 text-terracotta shrink-0">
+                <span class="mt-0.5 text-copper-ink shrink-0">
                   <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                 </span>
                 <div class="flex flex-wrap gap-x-4 gap-y-1">
-                  <a href={branch.mobileHref} class="font-semibold text-ink hover:text-terracotta transition-colors">
+                  <a href={branch.mobileHref} class="font-semibold text-ink hover:text-brand transition-colors">
                     {branch.mobile}
                   </a>
                   {branch.landline && branch.landlineHref && (
-                    <a href={branch.landlineHref} class="text-ink-muted hover:text-terracotta transition-colors">
+                    <a href={branch.landlineHref} class="text-ink-muted hover:text-brand transition-colors">
                       Landline: {branch.landline}
                     </a>
                   )}
@@ -99,13 +95,13 @@ import { clinic } from '../data/clinic';
               </div>
 
               <div class="flex items-start gap-3">
-                <span class="mt-0.5 text-terracotta shrink-0">
+                <span class="mt-0.5 text-copper-ink shrink-0">
                   <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="4" width="20" height="16" rx="2" />
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                   </svg>
                 </span>
-                <a href={`mailto:${branch.email}`} class="text-ink-muted hover:text-terracotta transition-colors">
+                <a href={`mailto:${branch.email}`} class="text-ink-muted hover:text-brand transition-colors">
                   {branch.email}
                 </a>
               </div>
@@ -114,7 +110,7 @@ import { clinic } from '../data/clinic';
 
           <div class="mt-6 pt-5 border-t border-hairline flex flex-wrap gap-2">
             {branch.highlights.map((tag) => (
-              <span class="rounded-full bg-stone-card px-3 py-1 text-xs font-medium text-ink/80">
+              <span class="rounded-full bg-stone-card px-3 py-1 text-xs font-medium text-brand">
                 {tag}
               </span>
             ))}
@@ -124,34 +120,35 @@ import { clinic } from '../data/clinic';
     </div>
 
     <!-- Interactive Appointment Request Card -->
-    <div id="book" class="scroll-mt-24 rounded-[2rem] bg-white border border-hairline p-7 sm:p-10 lg:p-12 shadow-[0_24px_60px_-30px_rgba(29,26,23,0.14)]">
+    <div id="book" class="scroll-mt-24 rounded-[2rem] bg-white border border-hairline p-6 sm:p-10 lg:p-12" data-reveal>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 items-start">
         <div class="lg:col-span-5">
-          <span class="inline-block rounded-full bg-terracotta-soft px-3.5 py-1 text-xs font-semibold text-terracotta mb-3">
+          <p class="eyebrow mb-4">
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M4.4 0h3.2v4.4H12v3.2H7.6V12H4.4V7.6H0V4.4h4.4z" /></svg>
             Book a Visit
-          </span>
-          <h3 class="font-display text-3xl sm:text-[2.35rem] font-medium leading-[1.1] text-ink">
+          </p>
+          <h3 class="font-display text-[2rem] sm:text-[2.5rem] font-medium leading-[1.08] text-ink">
             Schedule your companion’s next checkup
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-ink-muted">
             Fill out your pet’s details below to prepare a ready-to-send appointment note for our clinic desk via Facebook Messenger — or call us anytime for urgent cases.
           </p>
 
-          <div class="mt-6 rounded-2xl bg-stone-card p-5 space-y-2.5 text-sm">
-            <p class="font-semibold text-ink">Need urgent 24/7 care right now?</p>
-            <p class="text-xs text-ink-muted leading-relaxed">
+          <div class="on-dark mt-7 rounded-2xl bg-pine p-6 space-y-2.5 text-sm text-cream">
+            <p class="font-semibold text-white">Need urgent 24/7 care right now?</p>
+            <p class="text-[13px] text-cream/75 leading-relaxed">
               For emergencies, breathing difficulty, or sudden lethargy, please call our Makati 24/7 desk directly so our doctors can prepare before you arrive.
             </p>
-            <div class="pt-1 flex flex-wrap gap-3">
+            <div class="pt-2 flex flex-wrap items-center gap-4">
               <a
                 href={clinic.branches[0].mobileHref}
-                class="inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta hover:text-terracotta-dark"
+                class="btn btn-copper btn-sm"
               >
                 Call {clinic.branches[0].mobile} →
               </a>
               <a
                 href={clinic.branches[0].landlineHref!}
-                class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink hover:text-terracotta"
+                class="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-cream hover:text-copper"
               >
                 Landline {clinic.branches[0].landline}
               </a>
@@ -161,7 +158,7 @@ import { clinic } from '../data/clinic';
 
         <form id="booking-form" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="booking-name" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
+            <label for="booking-name" class="label">
               Your Name
             </label>
             <input
@@ -170,12 +167,12 @@ import { clinic } from '../data/clinic';
               type="text"
               required
               placeholder="e.g., Maria Santos"
-              class="w-full rounded-xl border border-hairline bg-cream/60 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-terracotta focus:bg-white focus:outline-none transition-colors"
+              class="field"
             />
           </div>
 
           <div>
-            <label for="booking-pet" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
+            <label for="booking-pet" class="label">
               Pet’s Name &amp; Species
             </label>
             <input
@@ -184,18 +181,18 @@ import { clinic } from '../data/clinic';
               type="text"
               required
               placeholder="e.g., Mochi (Dog / Cat / Exotic)"
-              class="w-full rounded-xl border border-hairline bg-cream/60 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-terracotta focus:bg-white focus:outline-none transition-colors"
+              class="field"
             />
           </div>
 
           <div>
-            <label for="booking-branch" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
+            <label for="booking-branch" class="label">
               Preferred Branch
             </label>
             <select
               id="booking-branch"
               name="branch"
-              class="w-full rounded-xl border border-hairline bg-cream/60 px-4 py-3 text-sm text-ink focus:border-terracotta focus:bg-white focus:outline-none transition-colors"
+              class="field"
             >
               <option value="Makati Branch (Poblacion · 24/7)">Makati Branch (Poblacion · 24/7)</option>
               <option value="Malate Branch (Wynn Plaza, Manila)">Malate Branch (Wynn Plaza, Manila)</option>
@@ -204,13 +201,13 @@ import { clinic } from '../data/clinic';
           </div>
 
           <div>
-            <label for="booking-service" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
+            <label for="booking-service" class="label">
               Service Needed
             </label>
             <select
               id="booking-service"
               name="service"
-              class="w-full rounded-xl border border-hairline bg-cream/60 px-4 py-3 text-sm text-ink focus:border-terracotta focus:bg-white focus:outline-none transition-colors"
+              class="field"
             >
               <option value="Consultations & Vaccines">Consultations &amp; Vaccines</option>
               <option value="Exotic Pet Medicine">Exotic Pet Medicine</option>
@@ -224,7 +221,7 @@ import { clinic } from '../data/clinic';
           </div>
 
           <div>
-            <label for="booking-date" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
+            <label for="booking-date" class="label">
               Preferred Date &amp; Time
             </label>
             <input
@@ -232,12 +229,12 @@ import { clinic } from '../data/clinic';
               name="preferredDate"
               type="text"
               placeholder="e.g., Tomorrow, 2:00 PM"
-              class="w-full rounded-xl border border-hairline bg-cream/60 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-terracotta focus:bg-white focus:outline-none transition-colors"
+              class="field"
             />
           </div>
 
           <div>
-            <label for="booking-phone" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
+            <label for="booking-phone" class="label">
               Contact Number
             </label>
             <input
@@ -245,12 +242,12 @@ import { clinic } from '../data/clinic';
               name="phone"
               type="tel"
               placeholder="e.g., 0917 123 4567"
-              class="w-full rounded-xl border border-hairline bg-cream/60 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-terracotta focus:bg-white focus:outline-none transition-colors"
+              class="field"
             />
           </div>
 
           <div class="sm:col-span-2">
-            <label for="booking-notes" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
+            <label for="booking-notes" class="label">
               Symptoms or Notes (Optional)
             </label>
             <textarea
@@ -258,22 +255,23 @@ import { clinic } from '../data/clinic';
               name="notes"
               rows="3"
               placeholder="Share any symptoms, vaccine records, or handling preferences (e.g. shy/spicy cat)..."
-              class="w-full rounded-xl border border-hairline bg-cream/60 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-terracotta focus:bg-white focus:outline-none transition-colors resize-none"
+              class="field resize-none"
             ></textarea>
           </div>
 
           <div class="sm:col-span-2 flex flex-wrap items-center gap-3 pt-1">
             <button
               type="submit"
-              class="inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-7 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-terracotta-dark transition-colors cursor-pointer"
+              class="btn btn-brand btn-sweep cursor-pointer"
             >
-              Prepare Appointment Request →
+              Prepare Appointment Request
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
             </button>
             <a
               href={clinic.messengerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-cream px-5 py-3.5 text-sm font-medium text-ink hover:border-terracotta hover:text-terracotta transition-colors"
+              class="btn btn-line"
             >
               Chat on Messenger ↗
             </a>
@@ -300,7 +298,7 @@ import { clinic } from '../data/clinic';
               <button
                 id="copy-and-messenger"
                 type="button"
-                class="inline-flex items-center gap-2 rounded-full bg-sage px-4 py-2 text-xs font-semibold text-white hover:bg-ink transition-colors cursor-pointer"
+                class="btn btn-brand btn-sm cursor-pointer"
               >
                 Copy Message &amp; Open Messenger ↗
               </button>

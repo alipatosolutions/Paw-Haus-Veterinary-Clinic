@@ -1,0 +1,86 @@
+/* Motion graphics: looping CSS/SVG pieces, no JS. Import next to motion.css when you use one.
+   Every loop stops for prefers-reduced-motion. Colours come from --accent / --accent-2 tokens.
+   Use 1–2 per site: they're seasoning, not the meal. */
+
+/* Aurora: soft colour blobs drifting behind a hero or CTA. <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+   inside a position:relative section; put content above it (z-index 1). Tech, beauty, wellness, events. */
+.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; filter: blur(60px) saturate(1.2); opacity: var(--aurora-opacity, .55); }
+.aurora i { position: absolute; width: 55%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); mix-blend-mode: screen; animation: aurora-a 18s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { background: var(--accent-2, #5b8cff); left: 40%; top: 20%; animation-name: aurora-b; animation-duration: 22s; }
+.aurora i:nth-child(3) { background: var(--accent-3, #ff6fb5); left: 10%; top: 45%; width: 40%; animation-duration: 26s; animation-direction: alternate-reverse; }
+@keyframes aurora-a { 0% { translate: -10% -20%; scale: 1; } 100% { translate: 40% 30%; scale: 1.3; } }
+@keyframes aurora-b { 0% { translate: 10% 10%; scale: 1.2; } 100% { translate: -35% -10%; scale: .8; } }
+
+/* Film grain: animated noise over a photo or the whole page for a filmic, editorial feel.
+   <div class="grain" aria-hidden="true"></div> as the last child of a position:relative block. */
+.grain { position: absolute; inset: -50%; pointer-events: none; opacity: var(--grain, .12); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 1s steps(6) infinite; }
+@keyframes grain { 0% { translate: 0 0; } 20% { translate: -5% 3%; } 40% { translate: 3% -6%; } 60% { translate: -7% -2%; } 80% { translate: 6% 5%; } 100% { translate: 0 0; } }
+
+/* Spinning text badge: words running round a circle, slowly turning; faster on hover. Stamps like
+   "Open daily · Since 2014 ·". <a class="spin-badge" href=…><svg viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#c">OPEN DAILY · SINCE 2014 · </textPath></text></svg><span>→</span></a> */
+.spin-badge { position: relative; display: inline-grid; place-items: center; width: var(--badge, 120px); aspect-ratio: 1; color: inherit; text-decoration: none; }
+.spin-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 14s linear infinite; }
+.spin-badge text { font-size: 10.5px; letter-spacing: .2em; font-weight: 700; fill: currentColor; text-transform: uppercase; }
+.spin-badge > span { font-size: 26px; transition: rotate .4s; }
+.spin-badge:hover svg, .spin-badge:focus-visible svg { animation-duration: 4s; }
+.spin-badge:hover > span, .spin-badge:focus-visible > span { rotate: -45deg; }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* Scribble: a hand-drawn underline or circle around one key word, drawn by effects/draw.ts when it scrolls in.
+   <span class="scribble">fast<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path data-draw d="M2 14 C 50 4, 120 4, 198 12"/></svg></span>
+   Circle: class="scribble scribble-circle" and d="M100 4 C 30 2, 4 14, 20 24 C 50 40, 170 38, 194 20 C 210 6, 140 -2, 80 6" with viewBox="0 0 200 40" */
+.scribble { position: relative; display: inline-block; white-space: nowrap; }
+.scribble svg { position: absolute; left: -2%; width: 104%; height: .35em; bottom: -.18em; overflow: visible; pointer-events: none; }
+.scribble path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.scribble-circle svg { left: -12%; width: 124%; height: 1.5em; bottom: -.3em; }
+
+/* Wave divider: a gentle moving wave between two sections (beach, pools, water, kids, food).
+   <div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 Q 150 0 300 30 T 600 30 T 900 30 T 1200 30 V60 H0Z"/></svg><svg …same…></svg></div> */
+.wave { position: relative; height: var(--wave-h, 48px); overflow: hidden; display: flex; width: 200%; animation: wave 12s linear infinite; }
+.wave svg { flex: 0 0 50%; height: 100%; }
+.wave path { fill: var(--wave-fill, currentColor); }
+@keyframes wave { to { translate: -50% 0; } }
+
+/* Float: shapes or stickers bobbing gently (playful hero decorations, kids, cafes, events).
+   class="float" with style="--float-delay:-2s; --float-dist:12px" */
+.float { animation: float var(--float-time, 6s) ease-in-out var(--float-delay, 0s) infinite alternate; }
+@keyframes float { from { translate: 0 calc(var(--float-dist, 10px) * -1); rotate: -2deg; } to { translate: 0 var(--float-dist, 10px); rotate: 2deg; } }
+
+/* Orbit: small icons circling a centre (services round a hub, "everything in one place").
+   <div class="orbit"><div class="orbit-hub">Hub</div><span class="orbit-item" style="--i:0">🚚</span>… set --n to the count </div> */
+.orbit { position: relative; width: var(--orbit, 260px); aspect-ratio: 1; display: grid; place-items: center; }
+.orbit::before { content: ""; position: absolute; inset: 0; border: 1px dashed currentColor; border-radius: 50%; opacity: .3; }
+.orbit-hub { position: relative; z-index: 1; }
+.orbit-item { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); --a: calc(360deg / var(--n, 4) * var(--i, 0)); transform: rotate(var(--a)) translateX(calc(var(--orbit, 260px) / 2)) rotate(calc(var(--a) * -1)); animation: orbit 24s linear infinite; }
+@keyframes orbit { from { transform: rotate(var(--a)) translateX(calc(var(--orbit, 260px) / 2)) rotate(calc(var(--a) * -1)); } to { transform: rotate(calc(var(--a) + 360deg)) translateX(calc(var(--orbit, 260px) / 2)) rotate(calc(var(--a) * -1 - 360deg)); } }
+
+/* Shimmer text: a soft sweep runs across a word every few seconds (premium, launch, "new"). Text stays one solid colour; only a mask moves. */
+.shimmer-text { -webkit-mask-image: linear-gradient(100deg, #000 40%, rgb(0 0 0 / .45) 50%, #000 60%); mask-image: linear-gradient(100deg, #000 40%, rgb(0 0 0 / .45) 50%, #000 60%); -webkit-mask-size: 250% 100%; mask-size: 250% 100%; animation: shimmer 4s ease-in-out infinite; }
+@keyframes shimmer { 0%, 30% { -webkit-mask-position: 100% 0; mask-position: 100% 0; } 70%, 100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
+
+/* Glow border: a light travels round a card's edge (featured plan, main CTA card). Needs @property support; else a still border. */
+@property --glow-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.glow-border { position: relative; border-radius: var(--radius-card, 16px); background: var(--card-bg, #111); }
+.glow-border::before { content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none; background: conic-gradient(from var(--glow-angle), transparent 60%, var(--accent) 80%, transparent 95%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: glow-turn 4s linear infinite; }
+@keyframes glow-turn { to { --glow-angle: 360deg; } }
+
+/* Lamp: a glowing bar at the top of a section shines a soft cone of light down onto the heading.
+   It opens as the section scrolls into view (CSS scroll-driven; older browsers show it open).
+   <section class="lamp"><h2>…</h2></section>  Tune: --lamp-h (460px), colour = --accent. Dark sections.
+   After "Lamp" on 21st.dev, rebuilt in plain CSS. */
+.lamp { position: relative; isolation: isolate; overflow: hidden; padding-top: var(--lamp-pad, 140px); text-align: center; view-timeline: --lamp; }
+.lamp::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: var(--lamp-h, 460px); pointer-events: none; transform-origin: 50% 0;
+  background: conic-gradient(from 148deg at 50% 0%, transparent, color-mix(in srgb, var(--accent) 55%, transparent) 32deg, transparent 64deg);
+  -webkit-mask-image: linear-gradient(#000 5%, transparent 90%); mask-image: linear-gradient(#000 5%, transparent 90%); filter: blur(10px); }
+.lamp::after { content: ""; position: absolute; z-index: -1; top: 0; left: 50%; translate: -50% 0; width: min(440px, 60%); height: 3px; border-radius: 3px; pointer-events: none; background: var(--accent);
+  box-shadow: 0 0 16px 3px color-mix(in srgb, var(--accent) 75%, transparent), 0 0 90px 24px color-mix(in srgb, var(--accent) 30%, transparent); }
+@supports (animation-timeline: view()) {
+  .lamp::before { animation: lamp-cone linear both; animation-timeline: --lamp; animation-range: entry 20% cover 45%; }
+  .lamp::after { animation: lamp-bar linear both; animation-timeline: --lamp; animation-range: entry 20% cover 45%; }
+}
+@keyframes lamp-cone { from { opacity: .15; transform: scaleX(.3); } }
+@keyframes lamp-bar { from { opacity: .4; scale: .35 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora i, .grain, .spin-badge svg, .wave, .float, .orbit-item, .shimmer-text, .glow-border::before, .lamp::before, .lamp::after { animation: none !important; }
+}

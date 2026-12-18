@@ -1,66 +1,65 @@
 ---
 import { clinic, reviews } from '../data/clinic';
+import Eyebrow from './Eyebrow.astro';
+
+const [featured, ...rest] = reviews;
+const initials = (name: string) => name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('');
 ---
 
-<section id="reviews" class="py-16 sm:py-22 scroll-mt-20">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <!-- Header -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-11">
-      <div>
-        <div class="inline-flex items-center gap-2 rounded-full bg-terracotta-soft px-3.5 py-1.5 text-xs font-semibold text-terracotta mb-3">
-          <span>★</span>
-          <span>{clinic.ratingPercent} Recommend · {clinic.reviewCount} Facebook Reviews</span>
-        </div>
-        <h2 class="font-display text-[2.2rem] sm:text-[2.85rem] font-medium leading-[1.08] text-ink">
-          Loved by pet parents<br />across Metro Manila
-        </h2>
+<section id="reviews" class="sec">
+  <div class="wrap">
+    <div class="mb-10 grid gap-6 lg:mb-14 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-8">
+        <Eyebrow num="04" label={`${clinic.ratingPercent} Recommend · ${clinic.reviewCount} Facebook Reviews`} />
+        <h2 class="h2 mt-5 text-ink" data-split>Loved by pet parents <em class="italic font-normal text-brand">across Metro Manila</em></h2>
       </div>
-
-      <a
-        href={clinic.facebookUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="self-start md:self-end inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-5 py-2.5 text-sm font-medium text-ink hover:border-terracotta hover:text-terracotta transition-colors"
-      >
-        Read more on Facebook
-        <span aria-hidden="true">↗</span>
-      </a>
+      <div class="lg:col-span-4 lg:justify-self-end">
+        <a href={clinic.facebookUrl} target="_blank" rel="noopener noreferrer" class="btn btn-line btn-sm">
+          Read more on Facebook <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
 
-    <!-- Reviews Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      {reviews.map((review, index) => (
-        <article
-          class={`rounded-[1.65rem] p-6 flex flex-col justify-between border transition-colors ${
-            index === 0
-              ? 'bg-terracotta-soft/75 border-terracotta/20'
-              : 'bg-white border-hairline/80'
-          }`}
-        >
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="flex items-center gap-1 text-terracotta text-sm" aria-label="Recommended">
-                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-              </div>
-              <span class="text-[11px] font-medium text-sage bg-sage-soft px-2.5 py-0.5 rounded-full">
-                Recommends
+    <!-- Featured review -->
+    <div class="grid gap-8 border-y border-hairline py-10 lg:grid-cols-12 lg:gap-12 lg:py-14" data-reveal>
+      <div class="lg:col-span-2">
+        <svg aria-hidden="true" class="h-12 w-12 text-copper lg:h-16 lg:w-16" viewBox="0 0 48 48" fill="currentColor"><path d="M10 34c-3 0-5-2.6-5-6.4C5 20 10.6 13 18 11l1.4 2.6C14.6 15.6 12 19 12 22.4c.4-.1.9-.1 1.4-.1 3 0 5.6 2.4 5.6 5.8S16.3 34 13 34h-3Zm20 0c-3 0-5-2.6-5-6.4C25 20 30.6 13 38 11l1.4 2.6C34.6 15.6 32 19 32 22.4c.4-.1.9-.1 1.4-.1 3 0 5.6 2.4 5.6 5.8S36.3 34 33 34h-3Z" /></svg>
+      </div>
+      <figure class="lg:col-span-10">
+        <blockquote><p class="font-display text-[1.2rem] italic leading-[1.5] text-ink sm:text-[1.75rem] lg:text-[2rem] text-pretty">{featured.quote}</p></blockquote>
+        <figcaption class="mt-7 flex items-center gap-4">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-brand font-display text-base text-copper">{initials(featured.name)}</span>
+          <span>
+            <span class="block text-sm font-semibold text-ink">{featured.name}</span>
+            <span class="block text-[13px] text-ink-muted">{featured.pet} · Recommends on Facebook</span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- The rest: snap carousel -->
+    <div class="carousel rev-carousel mt-10" data-carousel="snap" aria-label="More reviews">
+      <div class="carousel-track" data-carousel-track>
+        {rest.map((review) => (
+          <article class="lift flex flex-col justify-between rounded-[1.5rem] border border-hairline bg-white p-6 sm:p-7">
+            <p class="text-[0.95rem] leading-relaxed text-ink/85">“{review.quote}”</p>
+            <div class="mt-6 flex items-center gap-3 border-t border-hairline pt-5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-copper-soft font-display text-sm text-copper-ink">{initials(review.name)}</span>
+              <span class="min-w-0">
+                <span class="block truncate text-sm font-semibold text-ink">{review.name}</span>
+                <span class="block text-[12px] text-ink-muted">{review.pet} · Recommends on Facebook</span>
               </span>
             </div>
-
-            <p class="text-sm leading-relaxed text-ink/85">
-              “{review.quote}”
-            </p>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-hairline/80 flex items-center justify-between gap-3">
-            <div>
-              <p class="text-sm font-semibold text-ink">{review.name}</p>
-              <p class="text-xs text-ink-muted">{review.pet}</p>
-            </div>
-            <span class="text-[11px] text-ink-muted">{review.date}</span>
-          </div>
-        </article>
-      ))}
+          </article>
+        ))}
+      </div>
+      <div class="mt-6 flex items-center justify-between gap-4">
+        <div class="carousel-dots" data-carousel-dots></div>
+        <div class="flex gap-2">
+          <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous review">‹</button>
+          <button type="button" class="carousel-btn" data-carousel-next aria-label="Next review">›</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
