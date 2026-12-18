@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import ServicesBento from '../components/ServicesBento.astro';
+import TrustBanner from '../components/TrustBanner.astro';
+import AboutClinic from '../components/AboutClinic.astro';
+import PatientGallery from '../components/PatientGallery.astro';
+import Reviews from '../components/Reviews.astro';
+import BranchesAndBooking from '../components/BranchesAndBooking.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout>
+  <Navbar />
+  <main>
+    <Hero />
+    <ServicesBento />
+    <TrustBanner />
+    <AboutClinic />
+    <PatientGallery />
+    <Reviews />
+    <BranchesAndBooking />
+    <FaqSection />
+  </main>
+  <Footer />
+</BaseLayout>

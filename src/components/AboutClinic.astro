@@ -1,0 +1,157 @@
+---
+import { clinic, wellnessPackage } from '../data/clinic';
+---
+
+<section id="about" class="py-16 sm:py-22 scroll-mt-20">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <!-- Top Story Split: Storefront Render + Clinic Heritage -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Cropped Storefront Architectural Image -->
+      <div class="lg:col-span-6 relative">
+        <div class="rounded-[2rem] overflow-hidden bg-stone-card shadow-[0_22px_55px_-25px_rgba(29,26,23,0.16)] ring-1 ring-black/5">
+          <img
+            src="/images/clinic-exterior.jpg"
+            alt="Paw Haus Veterinary Clinic storefront in sage green and warm wood with arched glass windows"
+            class="w-full h-auto object-cover"
+          />
+        </div>
+        <!-- Floating Accreditation Card -->
+        <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:right-6 rounded-2xl bg-white px-5 py-3.5 shadow-[0_14px_34px_-14px_rgba(29,26,23,0.14)] border border-hairline flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-sage-soft text-sage font-display text-sm font-semibold">
+            PHVC
+          </span>
+          <div>
+            <p class="text-xs font-semibold text-ink">BAI · PDEA · PRC Accredited</p>
+            <p class="text-[11px] text-ink-muted">Formerly Bubble Berry Veterinary Clinic</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clinic Story Copy -->
+      <div class="lg:col-span-6 lg:pl-2">
+        <span class="inline-block rounded-full bg-terracotta-soft px-3.5 py-1 text-xs font-semibold text-terracotta mb-4">
+          Our Clinic Philosophy
+        </span>
+        <h2 class="font-display text-[2.2rem] sm:text-[2.75rem] font-medium leading-[1.1] text-ink">
+          A calm, homey clinic built around your pet’s comfort
+        </h2>
+        <p class="mt-4 text-sm sm:text-base leading-relaxed text-ink-muted">
+          Known to longtime Metro Manila pet parents since our <strong class="font-semibold text-ink">Bubble Berry</strong> days,
+          <strong class="font-semibold text-ink">Paw Haus Veterinary Clinic</strong> blends warm, low-stress spaces with modern
+          veterinary medicine. Whether you’re bringing in a shy cat, an energetic puppy, a rescued cockatiel, or an African pygmy
+          hedgehog, our board-certified doctors take the time to explain every test and treatment clearly.
+        </p>
+
+        <!-- Accreditations & Languages Grid -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-stone-card p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Languages We Speak</p>
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              {clinic.languages.map((lang) => (
+                <span class="rounded-full bg-white px-2.5 py-1 text-xs font-medium text-ink shadow-2xs">
+                  {lang}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-stone-card p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Licensed &amp; Accredited</p>
+            <ul class="mt-2 space-y-1 text-xs text-ink/85 font-medium">
+              {clinic.accreditations.map((acc) => (
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-sage"></span>
+                  <span>{acc.label} ({acc.code})</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom 2-Card Spotlight: Complete Pet Check Package + Home Service Ultrasound -->
+    <div class="mt-16 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Complete Pet Check Promo Card -->
+      <div class="lg:col-span-6 rounded-[2rem] bg-stone-card p-7 sm:p-9 flex flex-col justify-between border border-hairline/70">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="inline-flex items-center rounded-full bg-white px-3 py-1 text-xs font-semibold text-terracotta shadow-2xs">
+              {wellnessPackage.badge}
+            </span>
+          </div>
+
+          <div class="mt-5 flex items-baseline justify-between gap-4 flex-wrap">
+            <h3 class="font-display text-2xl sm:text-[2rem] font-medium text-ink leading-tight">
+              {wellnessPackage.title}
+            </h3>
+            <div class="text-right">
+              <span class="font-display text-3xl sm:text-4xl font-semibold text-terracotta">
+                {wellnessPackage.price}
+              </span>
+              <span class="block text-[11px] text-ink-muted">All-in walk-in special</span>
+            </div>
+          </div>
+
+          <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-ink/85">
+            {wellnessPackage.items.map((item) => (
+              <li class="flex items-start gap-2">
+                <svg class="h-4 w-4 shrink-0 text-terracotta mt-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 10.5l4 4 8-9" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-7 pt-5 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-ink-muted">Walk-in weekdays 11:00 AM – 5:00 PM · Confirm availability via Messenger</p>
+          <a
+            href="#book"
+            class="inline-flex items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta-dark transition-colors"
+          >
+            Inquire Package →
+          </a>
+        </div>
+      </div>
+
+      <!-- Home Service & Portable Ultrasound Card -->
+      <div class="lg:col-span-6 rounded-[2rem] bg-sage-soft/80 border border-sage/15 p-7 sm:p-9 flex flex-col justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-sage shadow-2xs">
+            <span class="h-1.5 w-1.5 rounded-full bg-sage"></span>
+            Mobile Vet Care · Metro Manila
+          </span>
+          <h3 class="mt-4 font-display text-2xl sm:text-[2rem] font-medium text-ink leading-tight">
+            Home service visits &amp; portable ultrasound
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+            Avoid travel stress for anxious pets, multi-pet homes, or tiny exotic companions. Our doctors bring
+            consultations, vaccines, and portable CHISON ultrasound diagnostics straight to your living room.
+          </p>
+
+          <div class="mt-5 rounded-2xl overflow-hidden aspect-[16/9.5] shadow-sm ring-1 ring-black/5">
+            <img
+              src="/images/home-service-exam.jpg"
+              alt="Paw Haus veterinarian holding a small guinea pig beside a portable ultrasound machine during a home service visit"
+              class="h-full w-full object-cover object-center"
+            />
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-ink-muted">
+            Serving {clinic.serviceAreas.slice(0, 5).join(', ')} &amp; more
+          </p>
+          <a
+            href="#book"
+            class="text-sm font-semibold text-sage hover:text-ink transition-colors underline decoration-sage/40 underline-offset-4"
+          >
+            Request home service →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

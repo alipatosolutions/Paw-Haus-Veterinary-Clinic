@@ -1,0 +1,122 @@
+---
+import { clinic } from '../data/clinic';
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-cream/90 rounded-t-[2.25rem] mt-6">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/12">
+      <!-- Brand Column -->
+      <div class="md:col-span-4">
+        <a href="#" class="inline-flex items-center gap-3">
+          <img
+            src="/images/logo.jpg"
+            alt="Paw Haus Veterinary Clinic emblem"
+            class="h-11 w-11 rounded-full object-cover ring-2 ring-white/15"
+          />
+          <div>
+            <span class="font-display text-2xl font-medium text-white">
+              Paw <span class="text-ochre">Haus</span>
+            </span>
+            <span class="block text-[10px] uppercase tracking-[0.18em] text-cream/60">
+              Veterinary Clinic
+            </span>
+          </div>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-cream/70 max-w-xs">
+          {clinic.tagline} Board-certified veterinary care for dogs, cats, birds, reptiles, and exotic companions in Metro Manila.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {clinic.accreditations.map((acc) => (
+            <span class="rounded-full bg-white/8 border border-white/10 px-3 py-1 text-[11px] font-medium text-cream/80">
+              {acc.code} Accredited
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="md:col-span-2">
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ochre mb-4">
+          Explore
+        </h3>
+        <ul class="space-y-2.5 text-sm text-cream/75">
+          <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+          <li><a href="#about" class="hover:text-white transition-colors">About Clinic</a></li>
+          <li><a href="#gallery" class="hover:text-white transition-colors">Patients &amp; Team</a></li>
+          <li><a href="#reviews" class="hover:text-white transition-colors">Client Reviews</a></li>
+          <li><a href="#branches" class="hover:text-white transition-colors">Branches</a></li>
+          <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Makati Branch -->
+      <div class="md:col-span-3">
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ochre mb-4">
+          Makati Branch (24/7)
+        </h3>
+        <p class="text-sm leading-relaxed text-cream/75">
+          {clinic.branches[0].address}
+        </p>
+        <div class="mt-3 space-y-1 text-sm">
+          <p>
+            <a href={clinic.branches[0].mobileHref} class="font-medium text-white hover:text-ochre transition-colors">
+              {clinic.branches[0].mobile}
+            </a>
+          </p>
+          <p class="text-cream/70">Landline: {clinic.branches[0].landline}</p>
+          <p>
+            <a href={`mailto:${clinic.branches[0].email}`} class="text-cream/70 hover:text-white transition-colors">
+              {clinic.branches[0].email}
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Malate Branch & Social -->
+      <div class="md:col-span-3">
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ochre mb-4">
+          Malate Branch
+        </h3>
+        <p class="text-sm leading-relaxed text-cream/75">
+          {clinic.branches[1].address}
+        </p>
+        <div class="mt-3 space-y-1 text-sm">
+          <p>
+            <a href={clinic.branches[1].mobileHref} class="font-medium text-white hover:text-ochre transition-colors">
+              {clinic.branches[1].mobile}
+            </a>
+          </p>
+          <p>
+            <a href={`mailto:${clinic.branches[1].email}`} class="text-cream/70 hover:text-white transition-colors">
+              {clinic.branches[1].email}
+            </a>
+          </p>
+        </div>
+        <div class="mt-5 flex items-center gap-3">
+          <a
+            href={clinic.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-terracotta px-3.5 py-1.5 text-xs font-medium text-white transition-colors"
+          >
+            Facebook ↗
+          </a>
+          <a
+            href={clinic.messengerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-full bg-terracotta hover:bg-terracotta-dark px-3.5 py-1.5 text-xs font-medium text-white transition-colors"
+          >
+            Messenger ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/55">
+      <p>© {year} Paw Haus Veterinary Clinic (PHVC). All rights reserved.</p>
+      <p>Languages: {clinic.languages.join(' · ')}</p>
+    </div>
+  </div>
+</footer>

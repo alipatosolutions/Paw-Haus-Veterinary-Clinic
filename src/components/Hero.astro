@@ -1,0 +1,125 @@
+---
+import { clinic } from '../data/clinic';
+---
+
+<section class="pt-8 pb-14 sm:pt-12 sm:pb-20">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+      <!-- Left Editorial Column -->
+      <div class="lg:col-span-6 relative z-10">
+        <!-- Warm Ochre Oval Pet Badge + 24/7 status chip (echoing reference top-left oval) -->
+        <div class="flex flex-wrap items-center gap-4 mb-6">
+          <div class="relative h-14 w-28 rounded-full bg-ochre/75 p-1 shadow-xs overflow-hidden ring-1 ring-ochre/40">
+            <img
+              src="/images/exotic-hedgehog.jpg"
+              alt="African pygmy hedgehog patient gently cradled at Paw Haus"
+              class="h-full w-full rounded-full object-cover object-center"
+            />
+          </div>
+          <div class="inline-flex items-center gap-2 rounded-full bg-sage-soft border border-sage/15 px-3.5 py-1.5 text-xs font-semibold text-sage">
+            <span class="h-2 w-2 rounded-full bg-sage pulse-dot"></span>
+            Open 24/7 · Makati &amp; Malate
+          </div>
+        </div>
+
+        <!-- Editorial Serif Headline with Hand-Drawn Terracotta Squiggle -->
+        <h1 class="font-display text-[2.85rem] sm:text-[3.75rem] lg:text-[4.1rem] font-medium leading-[1.03] text-ink tracking-tight">
+          <span class="relative inline-block">
+            {clinic.heroTitleLine1}
+            <!-- Hand-drawn terracotta accent squiggle matching reference -->
+            <svg
+              aria-hidden="true"
+              class="absolute -bottom-2 left-1 w-[88%] h-4 text-terracotta/85 pointer-events-none"
+              viewBox="0 0 240 24"
+              fill="none"
+            >
+              <path
+                d="M4 15.5C46 9.5 112 6.5 162 11.5C136 14.5 98 16 86 19.5C122 17 184 14 234 12"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <br />
+          <span>{clinic.heroTitleLine2}</span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-[1.0625rem] leading-relaxed text-ink-muted max-w-md">
+          {clinic.heroSubtitle}
+        </p>
+
+        <!-- Elevated White Stats Card (exact reference 3-column stat bar) -->
+        <div class="mt-9 sm:mt-11 max-w-[26.5rem] rounded-2xl bg-white px-5 py-5 shadow-[0_14px_38px_-14px_rgba(29,26,23,0.09)] border border-hairline/70">
+          <div class="grid grid-cols-3 divide-x divide-hairline">
+            {clinic.stats.map((stat) => (
+              <div class="px-3 first:pl-1 last:pr-1 text-center">
+                <div class="font-display text-2xl sm:text-[1.75rem] font-semibold text-terracotta leading-none">
+                  {stat.value}
+                </div>
+                <div class="mt-1.5 text-[11px] sm:text-xs leading-snug text-ink-muted whitespace-pre-line font-medium">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Subtle secondary action links on mobile & desktop -->
+        <div class="mt-6 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-ink-muted">
+          <a
+            href={clinic.messengerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 font-medium text-ink hover:text-terracotta transition-colors underline decoration-terracotta/40 underline-offset-4"
+          >
+            Message us on Facebook
+            <span aria-hidden="true">↗</span>
+          </a>
+          <span class="text-hairline">•</span>
+          <span>Dogs, Cats, Birds, Reptiles &amp; Exotics</span>
+        </div>
+      </div>
+
+      <!-- Right Hero Visual + Overlapping Circular "Book a Visit" CTA -->
+      <div class="lg:col-span-6 relative">
+        <div class="relative rounded-[2rem] overflow-hidden bg-stone-card aspect-[4/4.35] sm:aspect-[4/4.2] shadow-[0_24px_60px_-24px_rgba(29,26,23,0.16)] ring-1 ring-black/5">
+          <img
+            src="/images/pomeranian-couch.jpg"
+            alt="Smiling fluffy cream Pomeranian relaxing on the warm sofa inside Paw Haus Veterinary Clinic"
+            class="h-full w-full object-cover object-center"
+          />
+          <!-- Soft bottom warm vignette for subtle badge legibility -->
+          <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/35 via-ink/10 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-4 right-5 flex items-center gap-2 rounded-full bg-cream/92 backdrop-blur-sm px-3.5 py-1.5 text-xs font-medium text-ink shadow-xs">
+            <span class="text-terracotta">★</span>
+            <span>96% recommend on Facebook</span>
+          </div>
+        </div>
+
+        <!-- Signature Overlapping Circular Burnt-Orange CTA Button -->
+        <a
+          href="#book"
+          aria-label="Book a veterinary visit"
+          class="group absolute -bottom-6 left-6 sm:bottom-10 sm:-left-12 lg:-left-16 z-20 flex h-28 w-28 sm:h-36 sm:w-36 flex-col items-center justify-center rounded-full bg-terracotta text-white shadow-[0_18px_38px_-10px_rgba(217,104,36,0.55)] ring-[8px] ring-cream/85 backdrop-blur-xs transition-all duration-300 hover:bg-terracotta-dark hover:scale-105"
+        >
+          <span class="font-display text-lg sm:text-[1.35rem] leading-tight text-center font-medium">
+            Book a<br />Visit
+          </span>
+          <svg
+            class="mt-1.5 h-4 w-5 transition-transform duration-300 group-hover:translate-x-1"
+            viewBox="0 0 20 14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M1 7h17M12 1l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
